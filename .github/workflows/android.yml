@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,3 +34,9 @@ jobs:
         with:
           name: Nyxorchord-V1
           path: out/Nyxorchord-V1.apk
+      - name: Publish GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create V1 out/Nyxorchord-V1.apk --title "Nyxorchord V1" --notes "Nyxorchord V1 — crimson glass YouTube Music client by nyxora_xd. Website: https://nyxora-xd.vercel.app · Discord: https://discord.gg/5YJxTM6reH. Based on BitChord (GPL-3.0), licence and credits in the repo (LICENSE / NOTICE.md). Install: download Nyxorchord-V1.apk and allow install from your browser/files app." || gh release upload V1 out/Nyxorchord-V1.apk --clobber
