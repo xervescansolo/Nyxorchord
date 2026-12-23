@@ -1,0 +1,26 @@
+{
+  "name": "nyxorchord-pc",
+  "version": "1.0.0",
+  "description": "Nyxorchord PC — crimson glass YouTube Music client by nyxora_xd",
+  "main": "main.js",
+  "author": "nyxora_xd",
+  "license": "GPL-3.0",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^31.7.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.nyxora.nyxorchord.pc",
+    "productName": "Nyxorchord",
+    "files": ["main.js", "package.json"],
+    "win": {
+      "target": "portable",
+      "icon": "build/icon.png",
+      "artifactName": "Nyxorchord-PC.exe"
+    }
+  }
+}
