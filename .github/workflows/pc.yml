@@ -1,0 +1,42 @@
+name: Nyxorchord PC EXE
+
+on:
+  push:
+    branches: [main]
+    paths: ['desktop/**', '.github/workflows/pc.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Prepare icon
+        shell: bash
+        run: mkdir -p desktop/build && cp Logo.png desktop/build/icon.png
+      - name: Install dependencies
+        working-directory: desktop
+        run: npm install
+      - name: Build portable EXE
+        working-directory: desktop
+        run: npx electron-builder --win portable
+      - name: Show output
+        shell: bash
+        run: ls -lh desktop/dist/
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nyxorchord-PC
+          path: desktop/dist/Nyxorchord-PC.exe
+      - name: Add EXE to V1 release
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload V1 desktop/dist/Nyxorchord-PC.exe --clobber
