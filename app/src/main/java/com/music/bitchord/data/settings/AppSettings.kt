@@ -86,7 +86,7 @@ enum class BitPerfectMode {
     OFF,
 
     /**
-     * BitChord's own USB Audio Class driver on libusb: any Android version,
+     * Nyxorchord's own USB Audio Class driver on libusb: any Android version,
      * volume set on the DAC itself. Requires USB permission.
      */
     USB_DIRECT,
@@ -280,7 +280,7 @@ object AppSettings {
     val wifiOnlyDownloads = MutableStateFlow(true)
 
     /**
-     * Keep ordinary downloads in Music/BitChord where other music apps can see
+     * Keep ordinary downloads in Music/Nyxorchord where other music apps can see
      * them. Off (the default) keeps downloads in this app's private storage.
      * HLS downloads always stay private because they are a playlist package,
      * not one portable audio file.
@@ -327,7 +327,7 @@ object AppSettings {
     val smartFadeEnabled = MutableStateFlow(false)
 
     /**
-     * BitChord's own haptic switch. On by default, like the controls that were
+     * Nyxorchord's own haptic switch. On by default, like the controls that were
      * already buzzing; the system touch-feedback switch still has to be on too.
      */
     val hapticFeedbackEnabled = MutableStateFlow(true)

@@ -22,7 +22,7 @@ import com.music.bitchord.data.settings.AppFont
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
-val AccentRed = Color(0xFFFA2D48)
+val AccentRed = Color(0xFFDC143C) // Nyxorchord crimson
 
 private val DarkColors = darkColorScheme(
     primary = Color.White,

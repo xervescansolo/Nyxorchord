@@ -21,7 +21,7 @@ import com.music.bitchord.wear.WearActivity
 import com.music.bitchord.wear.WearProtocol as P
 
 /**
- * Puts BitChord's own icon on the watch face while the phone plays.
+ * Puts Nyxorchord's own icon on the watch face while the phone plays.
  *
  * The icon Wear OS shows by itself for phone playback belongs to the system's
  * media controller and opens that, whatever app is playing. An Ongoing Activity
