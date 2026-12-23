@@ -1,0 +1,21 @@
+name: Apply Nyxorchord rebrand pack
+on:
+  push:
+    paths: ['.github/packs/**']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract rebrand pack
+        run: |
+          tar -xzf .github/packs/nyxorchord-rebrand-pack.tar.gz
+          rm -rf .github/packs
+          rm -f .github/workflows/apply-rebrand.yml .github/workflows/check.yml .github/workflows/close-issue.yml .github/workflows/contributors-image.yml .github/workflows/deploy-backend.yml .github/workflows/tv.yml .github/workflows/update-contributors.yml
+          git config user.name "nyxora_xd"
+          git config user.email "nyxora@users.noreply.github.com"
+          git add -A
+          git commit -m "Nyxorchord rebrand: crimson glass, new name/logo/links, GPL licence kept"
+          git push
